@@ -1,0 +1,10 @@
+{"ts":"2026-11-27T22:57:15.872Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"TRIGGER","action":"poll-repo","detail":{"owner":"Muspinku","repo":"pr-guardian-sandbox"}}
+{"ts":"2026-11-27T22:57:15.875Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"PLAN","action":"triage","detail":{"pr":1,"labels":["chore","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-27T22:57:15.879Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"ACT","action":"review","detail":{"pr":1,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-27T22:57:15.880Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"CHECK","action":"ci-status","detail":{"pr":1,"checks":["CI:success"]}}
+{"ts":"2026-11-27T22:57:15.880Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"PLAN","action":"triage","detail":{"pr":2,"labels":["feature","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-27T22:57:15.882Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"ACT","action":"review","detail":{"pr":2,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-27T22:57:15.882Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"CHECK","action":"ci-status","detail":{"pr":2,"checks":["CI:failure"]}}
+{"ts":"2026-11-27T22:57:15.883Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"ACT","action":"ci-diagnosis","detail":{"pr":2,"rootCause":"Syntax error in the code under test: SyntaxError: Unexpected token '{'.","confidence":"high"}}
+{"ts":"2026-11-27T22:57:15.884Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"ACT","action":"issue-response","detail":{"issue":3,"kind":"bug","missing":["the exact command that was run","the app / Node version used"]}}
+{"ts":"2026-11-27T22:57:15.884Z","runId":"run-2026-11-27T22-57-15-861Z","phase":"REPORT","action":"run-complete","detail":{"prs":2,"issues":1,"blocked":0}}

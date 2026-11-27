@@ -1,0 +1,1 @@
+{"log":"[ci] job: test (runtime 22) runner: build-07\n[ci] checkout ok, commit c5df27c\n[ci] pkg test\n\n/app.js:38\nfunction broken( {\n                 ^\nSyntaxError: Unexpected token '{'\n    at node:internal/modules/cjs/loader:1300:10\n\nTests: 0 passed, 1 file failed to parse\n[ci] exit code 1\n"}

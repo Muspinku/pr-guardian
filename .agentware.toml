@@ -1,0 +1,25 @@
+# PR Guardian — Agentware manifest
+[agent]
+name = "pr-guardian"
+version = "0.1.0"
+track = "developer-workflow"
+entrypoint = "dist/cli.js"
+runtime = "node >= 22"
+
+[agent.capabilities]
+triage = true
+code_review = true
+ci_diagnosis = true
+issue_first_response = true
+daily_broken_report = true
+
+[agent.safety]
+kill_switch = true
+guardrails = true
+audit_trail = "traces/"
+monitoring = "traces/status.json"
+
+[agent.run]
+# Mock mode runs entirely offline against fixtures of the sandbox repo.
+# Live mode needs GITHUB_TOKEN in .env.
+default_mode = "mock"
