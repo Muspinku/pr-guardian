@@ -46,7 +46,8 @@ export interface GitHubClient {
   listOpenPRs(owner: string, repo: string): Promise<PullRequest[]>;
   listOpenIssues(owner: string, repo: string): Promise<Issue[]>;
   getCheckRuns(owner: string, repo: string, ref: string): Promise<CheckRun[]>;
-  getWorkflowLog(owner: string, repo: string, runId: number): Promise<string>;
+  /** Download the log of the latest failed CI job for a branch (ref = branch name). */
+  getWorkflowLog(owner: string, repo: string, runId: number, ref?: string): Promise<string>;
   addLabels(owner: string, repo: string, issueNumber: number, labels: string[]): Promise<string>;
   addComment(owner: string, repo: string, issueNumber: number, body: string): Promise<string>;
   addReviewComment(owner: string, repo: string, prNumber: number, path: string, line: number | null, body: string): Promise<string>;
@@ -117,9 +118,20 @@ export class LiveGitHub implements GitHubClient {
     return data.check_runs.map((c) => ({ name: c.name, status: c.status, conclusion: c.conclusion }));
   }
 
-  async getWorkflowLog(_owner: string, _repo: string, _runId: number): Promise<string> {
-    // Workflow logs need a zip download; the CLI accepts a log file instead.
-    throw new Error("Workflow log download is not implemented — pass a log file with --log.");
+  async getWorkflowLog(owner: string, repo: string, _runId: number, ref?: string): Promise<string> {
+    // Live CI diagnosis: find the latest failed workflow run on this branch,
+    // then download the failed job's plain-text log via the GitHub API.
+    if (!ref) throw new Error("getWorkflowLog needs the branch ref to find the failed run");
+    const { data: runs } = await this.octokit.actions.listWorkflowRunsForRepo({ owner, repo, branch: ref, status: "failure", per_page: 1 });
+    const run = runs.workflow_runs[0];
+    if (!run) throw new Error(`no failed workflow run found for branch ${ref}`);
+    const { data: jobs } = await this.octokit.actions.listJobsForWorkflowRun({ owner, repo, run_id: run.id });
+    const failed = jobs.jobs.find((j) => j.conclusion === "failure") ?? jobs.jobs[0];
+    if (!failed) throw new Error(`no jobs found for workflow run ${run.id}`);
+    const res = await this.octokit.actions.downloadJobLogsForWorkflowRun({ owner, repo, job_id: failed.id });
+    const log = res.data as unknown;
+    if (typeof log !== "string" || log.length === 0) throw new Error(`empty log for job ${failed.id}`);
+    return log;
   }
 
   async addLabels(owner: string, repo: string, issueNumber: number, labels: string[]): Promise<string> {

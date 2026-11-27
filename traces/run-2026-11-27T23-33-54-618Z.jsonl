@@ -1,0 +1,10 @@
+{"ts":"2026-11-27T23:33:54.620Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"TRIGGER","action":"poll-repo","detail":{"owner":"Muspinku","repo":"pr-guardian-sandbox"}}
+{"ts":"2026-11-27T23:33:57.887Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"PLAN","action":"triage","detail":{"pr":2,"labels":["feature","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-27T23:33:57.891Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"ACT","action":"review","detail":{"pr":2,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-27T23:33:58.235Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"CHECK","action":"ci-status","detail":{"pr":2,"checks":["check:failure"]}}
+{"ts":"2026-11-27T23:33:59.950Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"ACT","action":"ci-diagnosis","detail":{"pr":2,"rootCause":"Syntax error in the code under test: SyntaxError: Unexpected end of input.","confidence":"high"}}
+{"ts":"2026-11-27T23:33:59.950Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"PLAN","action":"triage","detail":{"pr":1,"labels":["chore","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-27T23:33:59.951Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"ACT","action":"review","detail":{"pr":1,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-27T23:34:00.244Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"CHECK","action":"ci-status","detail":{"pr":1,"checks":[]}}
+{"ts":"2026-11-27T23:34:00.246Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"ACT","action":"issue-response","detail":{"issue":3,"kind":"bug","missing":["the exact command that was run","the app / Node version used"]}}
+{"ts":"2026-11-27T23:34:00.246Z","runId":"run-2026-11-27T23-33-54-618Z","phase":"REPORT","action":"run-complete","detail":{"prs":2,"issues":1,"blocked":1}}

@@ -131,8 +131,8 @@ async function cmdRun(args: Args): Promise<void> {
       const failing = checks.filter((c) => c.conclusion === "failure");
       tracer.log("CHECK", "ci-status", { pr: pr.number, checks: checks.map((c) => `${c.name}:${c.conclusion ?? c.status}`) });
       if (failing.length > 0) {
-        console.log(`  CI failing (${failing.map((c) => c.name).join(", ")}). Diagnosing from the mock log fixture.`);
-        const log = await client.getWorkflowLog(owner, repo, 0);
+        console.log(`  CI failing (${failing.map((c) => c.name).join(", ")}). Diagnosing from the live job log.`);
+        const log = await client.getWorkflowLog(owner, repo, 0, pr.headRef);
         const diag = diagnoseCiLog(log);
         blockedTotal += diag.blockedInstructions.length;
         const diagBody =

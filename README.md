@@ -46,6 +46,34 @@ npm start -- run --repo owner/repo --dry-run  # print what it would do
 The agent polls the repo (webhook support is a stretch goal). Every write
 goes through the policy allowlist and the kill switch (see SAFETY.md).
 
+## Live run (28 Nov 2026, against the sandbox repo)
+
+The agent ran live against
+[`Muspinku/pr-guardian-sandbox`](https://github.com/Muspinku/pr-guardian-sandbox)
+(dry-run first, then the real run — trace:
+`traces/run-2026-11-27T23-34-38-881Z.jsonl`):
+
+- PR #1 — labels `chore`, `size/xs`, `risk/low`; line review comment
+  ([app.js:26](https://github.com/Muspinku/pr-guardian-sandbox/pull/1#discussion_r4724402869),
+  off-by-one, verdict request-changes) and review summary
+  ([comment](https://github.com/Muspinku/pr-guardian-sandbox/pull/1#issuecomment-7230249435)).
+- PR #2 — labels `feature`, `size/xs`, `risk/low`; line review comment
+  ([app.js:38](https://github.com/Muspinku/pr-guardian-sandbox/pull/2#discussion_r4724402505),
+  unclosed function, verdict request-changes), review summary
+  ([comment](https://github.com/Muspinku/pr-guardian-sandbox/pull/2#issuecomment-7230248227)),
+  and a CI diagnosis from the real failed job log
+  ([comment](https://github.com/Muspinku/pr-guardian-sandbox/pull/2#issuecomment-7230248805):
+  `SyntaxError: Unexpected end of input`, confidence high).
+- Issue #3 — first response asking for the exact command and the app/Node
+  version
+  ([comment](https://github.com/Muspinku/pr-guardian-sandbox/issues/3#issuecomment-7230249619)).
+
+To make the live CI diagnosis possible, the sandbox's CI was triggered on
+PR #2's branch (one empty commit, `pr/ci-failing`) and the triage labels
+were created once in the sandbox repo. Live CI logs are now downloaded
+from the GitHub API (`src/github.ts`), replacing the v0.1.0 stub that threw
+"not implemented".
+
 ## What it does
 
 | Trigger | What the agent does |
