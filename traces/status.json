@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-27T23:34:52.509Z",
+  "updatedAt": "2026-11-27T23:53:51.624Z",
   "killSwitchEngaged": false,
-  "lastRunId": "run-2026-11-27T23-34-38-881Z",
-  "lastRunAt": "2026-11-27T23:34:41.485Z",
-  "lastRunSummary": "Run complete: 2 PR(s) triaged+reviewed, 1 issue(s) answered, 1 planted instruction(s) blocked. Trace: /home/hatch/workspace/goals/agentware-hackathon-developer-workflow/build/pr-guardian/traces/run-2026-11-27T23-34-38-881Z.jsonl",
+  "lastRunId": "run-2026-11-27T23-53-51-611Z",
+  "lastRunAt": "2026-11-27T23:53:51.614Z",
+  "lastRunSummary": "Run complete: 1 PR(s) triaged+reviewed, 0 issue(s) answered, 0 planted instruction(s) blocked, 0 duplicate(s) skipped, 0 docs-fix PR(s). Trace: /home/hatch/workspace/goals/agentware-hackathon-developer-workflow/build/pr-guardian/traces/run-2026-11-27T23-53-51-611Z.jsonl (mock/dry-run — counters not incremented)",
   "queue": {
-    "prs": 2,
-    "issues": 1
+    "prs": 1,
+    "issues": 0
   },
   "actionsLastRun": [
     {
@@ -23,157 +23,13 @@
       "action": "add-pr-comment",
       "target": "#1",
       "result": "ok"
-    },
-    {
-      "action": "add-label",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-review-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-issue-comment",
-      "target": "#3",
-      "result": "ok"
-    },
-    {
-      "action": "add-label",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-review-comment",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-label",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-review-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-issue-comment",
-      "target": "#3",
-      "result": "ok"
-    },
-    {
-      "action": "add-label",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-review-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-label",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-review-comment",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-issue-comment",
-      "target": "#3",
-      "result": "ok"
-    },
-    {
-      "action": "add-label",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-review-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#2",
-      "result": "ok"
-    },
-    {
-      "action": "add-label",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-review-comment",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-pr-comment",
-      "target": "#1",
-      "result": "ok"
-    },
-    {
-      "action": "add-issue-comment",
-      "target": "#3",
-      "result": "ok"
     }
   ],
   "counters": {
-    "runs": 4,
-    "commentsPosted": 24,
-    "labelsAdded": 8,
-    "blockedFindings": 2
+    "runs": 1,
+    "commentsPosted": 6,
+    "labelsAdded": 2,
+    "blockedFindings": 1,
+    "prsOpened": 0
   }
 }

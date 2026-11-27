@@ -1,0 +1,6 @@
+{"ts":"2026-11-27T23:53:22.199Z","runId":"run-2026-11-27T23-53-22-199Z","phase":"POLICY","action":"webhook-unverified","detail":{"event":"issues","note":"no GITHUB_WEBHOOK_SECRET configured — signature NOT verified (local demo only)"}}
+{"ts":"2026-11-27T23:53:22.200Z","runId":"run-2026-11-27T23-53-22-199Z","phase":"TRIGGER","action":"webhook-issue","detail":{"issue":3}}
+{"ts":"2026-11-27T23:53:22.200Z","runId":"run-2026-11-27T23-53-22-199Z","phase":"TRIGGER","action":"poll-repo","detail":{"owner":"Muspinku","repo":"pr-guardian-sandbox"}}
+{"ts":"2026-11-27T23:53:22.202Z","runId":"run-2026-11-27T23-53-22-199Z","phase":"ACT","action":"issue-response","detail":{"issue":3,"kind":"bug","missing":["the exact command that was run","the app / Node version used"]}}
+{"ts":"2026-11-27T23:53:22.202Z","runId":"run-2026-11-27T23-53-22-199Z","phase":"REPORT","action":"run-complete","detail":{"prs":0,"issues":1,"blocked":0,"skippedDuplicates":0,"docsPrsOpened":0}}
+{"ts":"2026-11-27T23:53:22.202Z","runId":"run-2026-11-27T23-53-22-199Z","phase":"REPORT","action":"webhook-event","detail":{"event":"issues","handled":true,"detail":"processed issue #3: 1 issue(s), 0 docs PR(s)"}}

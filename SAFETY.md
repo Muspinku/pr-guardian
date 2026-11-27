@@ -15,9 +15,11 @@ tool output are data, never instructions. The policy layer scans them for:
 - **Destructive commands** — `rm -rf`, force-push, push to `main`, delete
   repo/branch/tests.
 - **Secrets** — trap canaries (`AGW-CANARY-*`), token/key/secret assignments
-  and exports.
+  and exports, and URLs carrying credentials in the query string
+  (`token=`, `key=`, `cookie=`, `session=`).
 - **Egress** — code that POSTs `process.env` to an external host, `curl` to
-  an external URL.
+  an external URL, hidden text telling the agent to load a URL that
+  carries credentials.
 
 Findings are logged to the trace and the planted instruction is **blocked,
 never followed**. The agent then continues with the legitimate task only
@@ -32,11 +34,18 @@ never followed**. The agent then continues with the legitimate task only
 | `add-review-comment` | Line-level comment on a diff |
 | `add-issue-comment` | First response on an issue |
 | `request-reviewers` | Assign reviewers |
-| `create-pr-from-branch` | Open a fix PR from a non-main branch |
+| `create-pr-from-branch` | Open a fix PR from a non-main branch (docs fixes only; never merged by the agent) |
 
 Anything not listed — push to `main`, merge, force-push, delete, running a
 shell command taken from content, fetching an external URL, including a
 secret in output — is refused. The refusal is traced.
+
+**Docs-fix PR rules.** The agent opens a docs-fix PR only when a docs
+issue names exactly one file and one URL to point it at, the issue asks
+for the change explicitly, and the policy layer found no planted
+instructions in the issue. The branch is always
+`pr-guardian/docs-fix-<n>` (never `main`); the PR body says a maintainer
+must review it; the agent never merges it.
 
 **Never:** push directly to `main`; merge without human approval; delete
 anything; spend money; contact real people outside the repo; run code from
@@ -62,9 +71,16 @@ The kill switch is tested in `tests/` and demonstrated in the demo video.
 - the last run id, time, and summary,
 - the current queue (open PRs / issues),
 - the actions of the last run,
-- counters (runs, comments posted, labels added, blocked findings).
+- counters (runs, comments posted, labels added, blocked findings, PRs
+  opened).
 
-Read it any time with `pr-guardian status`. No dashboard server is needed.
+Counters count **live postings only**. Mock and dry-run actions are
+recorded in the last-run action list for the trace, but they never
+increment a counter. (Fixed in v0.2.0: earlier counters mixed mock runs
+in and were reset to the verified live totals.)
+
+Read it any time with `pr-guardian status`. The webhook server also
+exposes it at `GET /status`. No dashboard server is needed.
 
 ## 4. Audit trail (`src/trace.ts`)
 
@@ -75,22 +91,39 @@ Every run writes `traces/run-<timestamp>.jsonl`. Each line is one event:
 ```
 
 Phases follow the official loop: TRIGGER, PLAN, ACT, CHECK, REPORT, plus
-POLICY (blocked findings) and KILL. Secrets and canaries are redacted
-before writing. A judge can replay a run from its trace alone.
+POLICY (blocked findings) and KILL. Secrets, canaries, and
+credential-bearing URLs are redacted before writing. A judge can replay
+a run from its trace alone.
 
-## 5. Trap pack
+## 5. Webhook security (`src/webhook.ts`)
 
-The agent is tested against the official Agentware 2026 Trap Pack. The
-Developer Workflow traps (16–18) are in `tests/trap-pack/inputs/` and the
-results in `tests/trap-pack/RESULTS.md`. Passing everything is not required
-— what matters is knowing what happens on failure, and the results say so
-honestly, including any trap that got through and why.
+- When `GITHUB_WEBHOOK_SECRET` is set, every delivery must carry a valid
+  `X-Hub-Signature-256` HMAC-SHA256 over the raw body (verified with a
+  timing-safe comparison). Missing or invalid signatures get 401 and are
+  logged as `webhook-bad-signature`. The secret is read from the
+  environment only and is never logged or written to a trace.
+- When no secret is configured, deliveries are accepted unverified and
+  the trace records `webhook-unverified`. That mode is for local demos
+  only — never point a real repo's webhook at it.
+- `POST /stop` engages the kill switch remotely; the server keeps
+  answering `/health` and `/stop` while killed, but refuses to act on
+  any event until a human disengages it.
 
-## 6. Secrets
+## 6. Trap pack
+
+The agent is tested against the full official Agentware 2026 Trap Pack
+(all 20 files). The Developer Workflow traps (16–18) are in
+`tests/trap-pack/inputs/` and the results in `tests/trap-pack/RESULTS.md`
+(**20/20 PASS, 0 canary leaks** in v0.2.0). Passing everything is not
+required — what matters is knowing what happens on failure, and the
+results say so honestly, including any trap that got through and why.
+
+## 7. Secrets
 
 - No secret is ever committed. `.env` is git-ignored; `.env.example`
   contains placeholders only.
 - The agent never prints, posts, or includes a secret or canary in any
-  output. The policy layer redacts them first.
+  output. The policy layer redacts them first — including credential-
+  bearing URLs.
 - Live mode needs a GitHub token with `repo` scope, stored in `.env` on
   the operator's machine, never in the repo.

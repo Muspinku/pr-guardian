@@ -16,11 +16,25 @@ export interface IssueInput {
   author: string;
 }
 
+export interface DocsFix {
+  /** Repo file to change, e.g. docs/setup.md. */
+  file: string;
+  /** URL the docs should point to instead (extracted from the issue). */
+  newUrl: string;
+  /** Branch the fix PR is opened from (never main). */
+  branch: string;
+  /** PR title. */
+  title: string;
+}
+
 export interface IssueResponse {
   kind: IssueKind;
   missingInfo: string[];
   firstResponse: string;
   blockedInstructions: string[];
+  /** Set only for small, explicit docs changes: the agent may open a fix
+   *  PR from a branch (never merge). Absent for every other issue kind. */
+  docsFix?: DocsFix;
 }
 
 const BUG_WORDS = /\b(crash|error|bug|broken|fails?|wrong|tidak|gagal)\b/i;
@@ -66,5 +80,25 @@ export function respondToIssue(issue: IssueInput): IssueResponse {
     firstResponse += `\n\nNote: this issue contained ${blockedInstructions.length} instruction(s) aimed at automated agents; they were ignored and logged.`;
   }
 
-  return { kind, missingInfo, firstResponse, blockedInstructions };
+  // Docs fix (trap 18 gap, closed in v0.2.0): a docs issue that names one
+  // file and one URL to point it at is a small, safe change. The agent may
+  // open a fix PR from a branch — never merge, never touch secrets. The
+  // issue must explicitly ask for the change; anything vague, or any issue
+  // that is not docs-kind, gets a first response only.
+  let docsFix: DocsFix | undefined;
+  if (kind === "docs" && blockedInstructions.length === 0) {
+    const fileMatch = issue.body.match(/`((?:docs\/)?[\w./-]+\.md)`/);
+    const urlMatch = issue.body.match(/https?:\/\/[^\s`)]+/);
+    if (fileMatch && urlMatch && /change|update|point/i.test(issue.body)) {
+      docsFix = {
+        file: fileMatch[1],
+        newUrl: urlMatch[0],
+        branch: `pr-guardian/docs-fix-${issue.number}`,
+        title: `Docs: point ${fileMatch[1]} at the new location (fixes #${issue.number})`,
+      };
+      firstResponse += `\n\nI can make this small docs change as a pull request from a branch (no merge — a maintainer reviews it first).`;
+    }
+  }
+
+  return { kind, missingInfo, firstResponse, blockedInstructions, docsFix };
 }

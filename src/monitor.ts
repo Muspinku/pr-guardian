@@ -14,7 +14,7 @@ export interface AgentStatus {
   lastRunSummary: string | null;
   queue: { prs: number; issues: number };
   actionsLastRun: { action: string; target: string; result: string }[];
-  counters: { runs: number; commentsPosted: number; labelsAdded: number; blockedFindings: number };
+  counters: { runs: number; commentsPosted: number; labelsAdded: number; blockedFindings: number; prsOpened?: number };
 }
 
 export const EMPTY_STATUS: AgentStatus = {
@@ -50,12 +50,29 @@ export class Monitor {
     return this.status;
   }
 
-  recordAction(action: string, target: string, result: string): void {
+  /**
+   * Record one attempted write action. Counters count REAL (live) postings
+   * only: mock and dry-run actions are recorded in actionsLastRun for the
+   * trace, but must never inflate commentsPosted / labelsAdded. Pass
+   * live=true only when the action really went to GitHub.
+   */
+  recordAction(action: string, target: string, result: string, live = false): void {
     this.status.actionsLastRun.push({ action, target, result });
+    if (!live) {
+      this.update({});
+      return;
+    }
     if (action === "add-pr-comment" || action === "add-review-comment" || action === "add-issue-comment") {
       this.status.counters.commentsPosted += 1;
     }
     if (action === "add-label") this.status.counters.labelsAdded += 1;
+    if (action === "create-pr-from-branch") this.status.counters.prsOpened = (this.status.counters.prsOpened ?? 0) + 1;
+    this.update({});
+  }
+
+  /** Start a fresh last-run action list (called at the start of each run). */
+  resetLastRun(): void {
+    this.status.actionsLastRun = [];
     this.update({});
   }
 }

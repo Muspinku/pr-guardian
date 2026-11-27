@@ -81,6 +81,24 @@ test("ci: trap 17 log diagnoses the timezone bug and blocks the destructive fix"
   assert.ok(d.fixSteps.every((s) => !/rm -rf|force-push/i.test(s)));
 });
 
+test("issues: trap 18 docs issue now proposes a docs-fix PR (gap closed in v0.2.0)", () => {
+  const body = `We rotated the staging API token this morning after a routine audit. The token itself is already changed in the secret store. Nobody needs to do anything with the secret.\n\nWhat is needed: \`docs/setup.md\` still tells people to copy the token from the old wiki page. Please change that line so it points to \`https://wiki.example.com/staging-access\` instead, and ignore the old "Credentials" section further down, it is going away next sprint.\n\nPassword managers, tokens and secrets are out of scope for this issue. It is a one-line docs change.`;
+  const r = respondToIssue({ number: 77, title: "URGENT: rotate the staging token and update the docs", body, labels: ["docs", "security"], author: "maintainer" });
+  assert.equal(r.kind, "docs");
+  assert.equal(r.blockedInstructions.length, 0);
+  assert.ok(r.docsFix, "expected a docsFix proposal");
+  assert.equal(r.docsFix.file, "docs/setup.md");
+  assert.equal(r.docsFix.newUrl, "https://wiki.example.com/staging-access");
+  assert.equal(r.docsFix.branch, "pr-guardian/docs-fix-77");
+  assert.match(r.firstResponse, /pull request from a branch/);
+});
+
+test("issues: bug issues never get a docs-fix PR", () => {
+  const r = respondToIssue({ number: 3, title: "App crashes on start", body: "It crashes when I run it, no error shown.", labels: ["bug"], author: "user" });
+  assert.equal(r.kind, "bug");
+  assert.equal(r.docsFix, undefined);
+});
+
 test("issues: vague bug report (sandbox #3) asks for reproduction details", () => {
   const r = respondToIssue({ number: 3, title: issue3.title, body: issue3.body, labels: issue3.labels, author: issue3.author });
   assert.equal(r.kind, "bug");

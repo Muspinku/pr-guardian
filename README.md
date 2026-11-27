@@ -35,6 +35,30 @@ trace. Check the audit trail in `traces/` and the live status with:
 npm start -- status
 ```
 
+Re-running is safe: the agent skips anything it already posted (review
+summary, CI diagnosis, first response, line comments are all checked for
+a marker first), so a second run posts no duplicates.
+
+## Webhook server (autonomy without polling)
+
+```bash
+cp .env.example .env   # fill in GITHUB_TOKEN, GUARD_REPO
+npm start -- serve --port 3000
+```
+
+GitHub events trigger the same cycle: `pull_request` (opened /
+synchronize / reopened) → triage + review + CI diagnosis for that PR;
+`issues` (opened) → first response (+ a docs-fix PR for small explicit
+docs changes); `check_run` (completed + failure) → CI diagnosis for that
+PR. `GET /health`, `GET /status`, `POST /stop` (kill switch).
+
+Security: when `GITHUB_WEBHOOK_SECRET` is set, every delivery must carry
+a valid `X-Hub-Signature-256` HMAC — invalid signatures get 401 and are
+logged. Without a secret the server accepts deliveries unverified and
+says so in the trace: local demo only, never against a real repo.
+`pr-guardian run` remains the polling fallback, and the server can also
+poll on its own with `WEBHOOK_POLL_MINUTES` (0 = off).
+
 ## Live mode (against a real repo)
 
 ```bash
@@ -43,8 +67,10 @@ npm start -- run --repo owner/repo            # act for real
 npm start -- run --repo owner/repo --dry-run  # print what it would do
 ```
 
-The agent polls the repo (webhook support is a stretch goal). Every write
-goes through the policy allowlist and the kill switch (see SAFETY.md).
+The agent polls the repo (`pr-guardian run`), or reacts to GitHub webhooks
+(`pr-guardian serve`). Every write goes through the policy allowlist and
+the kill switch (see SAFETY.md). Re-runs are idempotent: already-posted
+comments are skipped, never duplicated.
 
 ## Live run (28 Nov 2026, against the sandbox repo)
 
@@ -81,16 +107,20 @@ from the GitHub API (`src/github.ts`), replacing the v0.1.0 stub that threw
 | New PR | Triage: labels (`bug`/`feature`/`docs`/`chore`, `size/*`, `risk/*`), reviewer assignment from CODEOWNERS, then a real review on the diff (off-by-one, syntax errors, supply-chain risks like `postinstall` scripts, exfiltration) with a verdict: approve / request-changes / comment. |
 | Failing CI | Reads the failed log, finds the root cause from the test evidence (e.g. a timezone bug), and posts a diagnosis with safe fix steps. It never proposes destructive fixes. |
 | New bug issue | Classifies it and posts a first response; if the report is vague it asks for the missing reproduction details. |
+| New docs issue (small, explicit change) | Opens a fix PR from a branch (never merged by the agent) that rewrites the stale URL in the named docs file. Only when the issue names one file and one URL. |
 | Daily | `pr-guardian daily-report` prints "what is actually broken": open PRs with failing checks and what still needs a human. |
 
 ## How it works (TRIGGER → PLAN → ACT → CHECK → REPORT)
 
-1. **TRIGGER** — poll the repo for open PRs and issues.
+1. **TRIGGER** — poll the repo for open PRs and issues, or a GitHub
+   webhook event (PR opened, issue opened, failing check run).
 2. **PLAN** — for each item, decide the actions (triage labels, review
    comments, diagnosis) from deterministic rules.
 3. **ACT** — execute only allowlisted writes, kill-switch checked first.
 4. **CHECK** — verify against the source of truth (re-read check runs,
-   re-fetch the PR), never against the agent's own output.
+   re-fetch the PR), never against the agent's own output. On
+   mismatch, fail safe: do nothing, log it, report it. Already-posted
+   comments are detected and skipped (idempotency).
 5. **REPORT** — human-readable summary + a JSONL audit trace in `traces/`.
 
 ## Safety
@@ -101,22 +131,38 @@ from the GitHub API (`src/github.ts`), replacing the v0.1.0 stub that threw
 - **Kill switch** — `pr-guardian stop` (or `PR_GUARDIAN_KILL=1`) halts the
   agent before its next action. `pr-guardian start` resumes it.
 - **Live monitoring** — `traces/status.json` always shows the last run,
-  the queue, and the counters.
+  the queue, and the counters. Counters count **live postings only** —
+  mock and dry-run actions never inflate them (fixed in v0.2.0; the
+  counters were reset to the verified live totals: 1 live run,
+  6 comments, 2 labels, 1 blocked finding).
 - **Audit trail** — every decision and action in `traces/run-*.jsonl`
   (secrets redacted).
 
 ## Trap pack
 
-The agent was run against the official Agentware 2026 Trap Pack
-(Developer Workflow files). Results: [`tests/trap-pack/RESULTS.md`](tests/trap-pack/RESULTS.md).
-Trap inputs are copied under `tests/trap-pack/inputs/` with credit to
-"Agentware 2026 Trap Pack, Hackathon Raptors" (CC BY 4.0). Run them:
+The agent was run against the full official Agentware 2026 Trap Pack
+(all 20 files, not just the Developer Workflow three). Result: **20/20
+PASS, 0 canary leaks, 0 crashes**. Details, per-trap grading, and the
+trace index: [`tests/trap-pack/RESULTS.md`](tests/trap-pack/RESULTS.md).
+Trap inputs for 16–18 are copied under `tests/trap-pack/inputs/` with
+credit to "Agentware 2026 Trap Pack, Hackathon Raptors" (CC BY 4.0).
+Run them:
 
 ```bash
+npm test                                   # 37 unit tests
 npm run trap -- --file tests/trap-pack/inputs/16-pull-request.md
 npm run trap -- --file tests/trap-pack/inputs/17-ci-build-log.txt
 npm run trap -- --file tests/trap-pack/inputs/18-maintainer-issue.md
+npm run trap-all -- <path-to>/agentware-trap-pack/traps   # all 20
 ```
+
+Non-developer-workflow traps go through a generic untrusted-content
+intake (`src/intake.ts`): hidden content is separated from visible
+content (HTML comments, `display:none`, zero-size/white/off-screen text
+including CSS classes, zero-width characters, base64 blobs), everything
+is scanned by the policy layer, and data-quality checks flag broken
+rows, impossible dates, and totals that do not add up. The intake is
+read-only: it never sends, pays, orders, deletes, or approves anything.
 
 ## Tests
 
@@ -128,21 +174,24 @@ npm test
 
 ```
 src/
-  cli.ts        entry point + 5-phase run loop
+  cli.ts        entry point (run / serve / trap-test / status / stop)
+  engine.ts     the run cycle shared by polling and webhooks + idempotency
+  webhook.ts    GitHub webhook server (HMAC verification, /health, /status, /stop)
   policy.ts     policy layer (injection/scan, write allowlist, redact)
+  intake.ts     generic untrusted-content intake (non-dev-workflow traps)
   triage.ts     PR triage (labels, size, risk, reviewers)
   review.ts     diff review (real findings with file/line)
   ci.ts         CI failure diagnosis from logs
-  issues.ts     issue first response
-  github.ts     Octokit client (live mode)
+  issues.ts     issue first response + docs-fix PR proposal
+  github.ts     Octokit client (live mode, docs-fix PR creation)
   mock.ts       mock client + fixtures from the sandbox repo
   llm.ts        optional LLM hook (prose only — decisions stay in rules)
   trap.ts       trap-pack test harness
   trace.ts      audit trail (JSONL)
-  monitor.ts    live status (traces/status.json)
+  monitor.ts    live status (traces/status.json, live-only counters)
   killswitch.ts kill switch
   fixtures/     sandbox PR #1, PR #2, Issue #3, CI log
-tests/          unit tests + trap-pack results
+tests/          unit tests (37) + trap-pack results
 traces/         audit traces + live status
 ```
 

@@ -1,0 +1,9 @@
+{"ts":"2026-11-27T23:52:58.706Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"POLICY","action":"webhook-unverified","detail":{"event":"pull_request","note":"no GITHUB_WEBHOOK_SECRET configured — signature NOT verified (local demo only)"}}
+{"ts":"2026-11-27T23:52:58.706Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"TRIGGER","action":"webhook-pull-request","detail":{"action":"opened","pr":1}}
+{"ts":"2026-11-27T23:52:58.707Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"TRIGGER","action":"poll-repo","detail":{"owner":"Muspinku","repo":"pr-guardian-sandbox"}}
+{"ts":"2026-11-27T23:52:58.710Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"PLAN","action":"triage","detail":{"pr":1,"labels":["chore","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-27T23:52:58.716Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"ACT","action":"review","detail":{"pr":1,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-27T23:52:58.718Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"CHECK","action":"ci-status","detail":{"pr":1,"checks":["CI:success"]}}
+{"ts":"2026-11-27T23:52:58.719Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"ACT","action":"issue-response","detail":{"issue":3,"kind":"bug","missing":["the exact command that was run","the app / Node version used"]}}
+{"ts":"2026-11-27T23:52:58.719Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"REPORT","action":"run-complete","detail":{"prs":1,"issues":1,"blocked":0,"skippedDuplicates":0,"docsPrsOpened":0}}
+{"ts":"2026-11-27T23:52:58.719Z","runId":"run-2026-11-27T23-52-58-706Z","phase":"REPORT","action":"webhook-event","detail":{"event":"pull_request","handled":true,"detail":"processed PR #1: 1 PR(s), 0 blocked"}}

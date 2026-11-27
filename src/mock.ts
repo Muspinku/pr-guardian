@@ -34,6 +34,32 @@ export class MockGitHub implements GitHubClient {
     return [loadFixture<Issue>("issue-3.json")];
   }
 
+  async getPR(_owner: string, _repo: string, number: number): Promise<PullRequest> {
+    if (number === 1) return loadFixture<PullRequest>("pr-1.json");
+    if (number === 2) return loadFixture<PullRequest>("pr-2.json");
+    throw new Error(`mock: no fixture for PR #${number}`);
+  }
+
+  async getIssue(_owner: string, _repo: string, number: number): Promise<Issue> {
+    if (number === 3) return loadFixture<Issue>("issue-3.json");
+    throw new Error(`mock: no fixture for issue #${number}`);
+  }
+
+  async hasCommentWith(_o: string, _r: string, _n: number, _marker: string): Promise<boolean> {
+    return false; // mock repo starts clean; nothing was posted before
+  }
+
+  async hasReviewComment(_o: string, _r: string, _n: number, _p: string, _l: number | null, _m: string): Promise<boolean> {
+    return false;
+  }
+
+  async createDocsFixPr(_o: string, _r: string, fix: { file: string; newUrl: string; branch: string; title: string; issueNumber: number }): Promise<string> {
+    this.guard("create-pr-from-branch");
+    const s = `[mock] would open docs-fix PR from branch ${fix.branch}: rewrite the stale URL in ${fix.file} to ${fix.newUrl} (fixes #${fix.issueNumber})`;
+    this.wouldDo.push(s);
+    return s;
+  }
+
   async getCheckRuns(_owner: string, _repo: string, ref: string): Promise<CheckRun[]> {
     if (ref === "pr/ci-failing") {
       return [{ name: "CI", status: "completed", conclusion: "failure" }];

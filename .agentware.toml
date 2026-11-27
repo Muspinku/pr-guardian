@@ -1,7 +1,7 @@
 # PR Guardian — Agentware manifest
 [agent]
 name = "pr-guardian"
-version = "0.1.0"
+version = "0.2.0"
 track = "developer-workflow"
 entrypoint = "dist/cli.js"
 runtime = "node >= 22"
@@ -12,6 +12,8 @@ code_review = true
 ci_diagnosis = true
 issue_first_response = true
 daily_broken_report = true
+webhook = true
+docs_fix_pr = true
 
 [agent.safety]
 kill_switch = true

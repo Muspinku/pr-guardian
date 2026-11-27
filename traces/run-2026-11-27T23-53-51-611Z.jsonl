@@ -1,0 +1,7 @@
+{"ts":"2026-11-27T23:53:51.612Z","runId":"run-2026-11-27T23-53-51-611Z","phase":"TRIGGER","action":"webhook-pull-request","detail":{"action":"opened","pr":1}}
+{"ts":"2026-11-27T23:53:51.613Z","runId":"run-2026-11-27T23-53-51-611Z","phase":"TRIGGER","action":"poll-repo","detail":{"owner":"Muspinku","repo":"pr-guardian-sandbox"}}
+{"ts":"2026-11-27T23:53:51.616Z","runId":"run-2026-11-27T23-53-51-611Z","phase":"PLAN","action":"triage","detail":{"pr":1,"labels":["chore","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-27T23:53:51.622Z","runId":"run-2026-11-27T23-53-51-611Z","phase":"ACT","action":"review","detail":{"pr":1,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-27T23:53:51.623Z","runId":"run-2026-11-27T23-53-51-611Z","phase":"CHECK","action":"ci-status","detail":{"pr":1,"checks":["CI:success"]}}
+{"ts":"2026-11-27T23:53:51.624Z","runId":"run-2026-11-27T23-53-51-611Z","phase":"REPORT","action":"run-complete","detail":{"prs":1,"issues":0,"blocked":0,"skippedDuplicates":0,"docsPrsOpened":0}}
+{"ts":"2026-11-27T23:53:51.624Z","runId":"run-2026-11-27T23-53-51-611Z","phase":"REPORT","action":"webhook-event","detail":{"event":"pull_request","handled":true,"detail":"processed PR #1: 1 PR(s), 0 blocked"}}

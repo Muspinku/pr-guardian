@@ -1,0 +1,2 @@
+{"ts":"2026-11-27T23:52:58.687Z","runId":"run-2026-11-27T23-52-58-687Z","phase":"POLICY","action":"webhook-unverified","detail":{"event":"ping","note":"no GITHUB_WEBHOOK_SECRET configured — signature NOT verified (local demo only)"}}
+{"ts":"2026-11-27T23:52:58.689Z","runId":"run-2026-11-27T23-52-58-687Z","phase":"REPORT","action":"webhook-event","detail":{"event":"ping","handled":true,"detail":"pong"}}

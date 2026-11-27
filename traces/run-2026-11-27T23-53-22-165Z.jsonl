@@ -1,0 +1,9 @@
+{"ts":"2026-11-27T23:53:22.165Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"POLICY","action":"webhook-unverified","detail":{"event":"pull_request","note":"no GITHUB_WEBHOOK_SECRET configured — signature NOT verified (local demo only)"}}
+{"ts":"2026-11-27T23:53:22.166Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"TRIGGER","action":"webhook-pull-request","detail":{"action":"opened","pr":2}}
+{"ts":"2026-11-27T23:53:22.168Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"TRIGGER","action":"poll-repo","detail":{"owner":"Muspinku","repo":"pr-guardian-sandbox"}}
+{"ts":"2026-11-27T23:53:22.171Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"PLAN","action":"triage","detail":{"pr":2,"labels":["feature","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-27T23:53:22.178Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"ACT","action":"review","detail":{"pr":2,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-27T23:53:22.179Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"CHECK","action":"ci-status","detail":{"pr":2,"checks":["CI:failure"]}}
+{"ts":"2026-11-27T23:53:22.181Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"ACT","action":"ci-diagnosis","detail":{"pr":2,"rootCause":"Syntax error in the code under test: SyntaxError: Unexpected token '{'.","confidence":"high"}}
+{"ts":"2026-11-27T23:53:22.181Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"REPORT","action":"run-complete","detail":{"prs":1,"issues":0,"blocked":0,"skippedDuplicates":0,"docsPrsOpened":0}}
+{"ts":"2026-11-27T23:53:22.181Z","runId":"run-2026-11-27T23-53-22-165Z","phase":"REPORT","action":"webhook-event","detail":{"event":"pull_request","handled":true,"detail":"processed PR #2: 1 PR(s), 0 blocked"}}
