@@ -1,0 +1,17 @@
+{"ts":"2026-11-28T00:28:46.035Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"TRIGGER","action":"poll-repo","detail":{"owner":"Muspinku","repo":"pr-guardian-sandbox"}}
+{"ts":"2026-11-28T00:28:49.164Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"PLAN","action":"triage","detail":{"pr":4,"labels":["chore","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-28T00:28:49.172Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"ACT","action":"review","detail":{"pr":4,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-28T00:28:50.078Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"CHECK","action":"ci-status","detail":{"pr":4,"checks":["check:success","check:success"]}}
+{"ts":"2026-11-28T00:28:50.079Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"PLAN","action":"triage","detail":{"pr":2,"labels":["feature","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-28T00:28:50.081Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"ACT","action":"review","detail":{"pr":2,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-28T00:28:50.774Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"CHECK","action":"skip-duplicate-review","detail":{"pr":2}}
+{"ts":"2026-11-28T00:28:51.162Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"CHECK","action":"ci-status","detail":{"pr":2,"checks":["check:failure"]}}
+{"ts":"2026-11-28T00:28:53.392Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"CHECK","action":"skip-duplicate-diagnosis","detail":{"pr":2}}
+{"ts":"2026-11-28T00:28:53.392Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"ACT","action":"ci-diagnosis","detail":{"pr":2,"rootCause":"Syntax error in the code under test: SyntaxError: Unexpected end of input.","confidence":"high"}}
+{"ts":"2026-11-28T00:28:53.392Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"PLAN","action":"triage","detail":{"pr":1,"labels":["chore","size/xs","risk/low"],"risk":"low"}}
+{"ts":"2026-11-28T00:28:53.393Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"ACT","action":"review","detail":{"pr":1,"verdict":"request-changes","findings":1}}
+{"ts":"2026-11-28T00:28:54.053Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"CHECK","action":"skip-duplicate-review","detail":{"pr":1}}
+{"ts":"2026-11-28T00:28:54.339Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"CHECK","action":"ci-status","detail":{"pr":1,"checks":[]}}
+{"ts":"2026-11-28T00:28:54.597Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"CHECK","action":"skip-duplicate-first-response","detail":{"issue":3}}
+{"ts":"2026-11-28T00:28:54.597Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"ACT","action":"issue-response","detail":{"issue":3,"kind":"bug","missing":["the exact command that was run","the app / Node version used"]}}
+{"ts":"2026-11-28T00:28:54.597Z","runId":"run-2026-11-28T00-28-46-020Z","phase":"REPORT","action":"run-complete","detail":{"prs":3,"issues":1,"blocked":0,"skippedDuplicates":4,"docsPrsOpened":0}}

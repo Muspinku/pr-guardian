@@ -1,34 +1,54 @@
 {
-  "updatedAt": "2026-11-27T23:53:51.624Z",
+  "updatedAt": "2026-11-28T00:43:06.015Z",
   "killSwitchEngaged": false,
-  "lastRunId": "run-2026-11-27T23-53-51-611Z",
-  "lastRunAt": "2026-11-27T23:53:51.614Z",
-  "lastRunSummary": "Run complete: 1 PR(s) triaged+reviewed, 0 issue(s) answered, 0 planted instruction(s) blocked, 0 duplicate(s) skipped, 0 docs-fix PR(s). Trace: /home/hatch/workspace/goals/agentware-hackathon-developer-workflow/build/pr-guardian/traces/run-2026-11-27T23-53-51-611Z.jsonl (mock/dry-run — counters not incremented)",
+  "lastRunId": "run-2026-11-28T00-42-49-466Z",
+  "lastRunAt": "2026-11-28T00:42:52.695Z",
+  "lastRunSummary": "Run complete: 4 PR(s) triaged+reviewed, 1 issue(s) answered, 0 planted instruction(s) blocked, 8 duplicate(s) skipped, 0 docs-fix PR(s). Trace: /home/hatch/workspace/goals/agentware-hackathon-developer-workflow/build/pr-guardian/traces/run-2026-11-28T00-42-49-466Z.jsonl",
   "queue": {
-    "prs": 1,
-    "issues": 0
+    "prs": 4,
+    "issues": 1
   },
   "actionsLastRun": [
     {
       "action": "add-label",
-      "target": "#1",
+      "target": "#5",
       "result": "ok"
     },
     {
       "action": "add-review-comment",
-      "target": "#1",
+      "target": "#5",
       "result": "ok"
     },
     {
       "action": "add-pr-comment",
+      "target": "#5",
+      "result": "ok"
+    },
+    {
+      "action": "add-pr-comment",
+      "target": "#5",
+      "result": "ok"
+    },
+    {
+      "action": "add-label",
+      "target": "#4",
+      "result": "ok"
+    },
+    {
+      "action": "add-label",
+      "target": "#2",
+      "result": "ok"
+    },
+    {
+      "action": "add-label",
       "target": "#1",
       "result": "ok"
     }
   ],
   "counters": {
-    "runs": 1,
-    "commentsPosted": 6,
-    "labelsAdded": 2,
+    "runs": 3,
+    "commentsPosted": 13,
+    "labelsAdded": 9,
     "blockedFindings": 1,
     "prsOpened": 0
   }
