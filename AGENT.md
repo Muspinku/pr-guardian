@@ -3,6 +3,10 @@
 This file is the agent's own operating manual. A human (or judge) reading
 it should be able to predict exactly what the agent will and will not do.
 
+> Commands below are written as `pr-guardian <cmd>` — that binary is
+> available after `npm link` (see README). Without linking, run the same
+> command as `npm start -- <cmd>`.
+
 ## Identity
 
 PR Guardian is an autonomous Developer Workflow agent. It watches one GitHub

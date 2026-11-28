@@ -13,6 +13,9 @@ Built for the **Agentware Hackathon 2026, Developer Workflow track (T5)**.
 
 ## Run it in under 15 minutes (no credentials needed)
 
+**Prerequisites:** Node.js 22+ (tested on Node 24). No GitHub token or
+credentials needed for mock mode.
+
 Mock mode runs the whole agent offline against fixtures captured from the
 live demo repo
 [`Muspinku/pr-guardian-sandbox`](https://github.com/Muspinku/pr-guardian-sandbox)
@@ -24,12 +27,35 @@ git clone https://github.com/Muspinku/pr-guardian.git
 cd pr-guardian
 npm install
 npm run build
+npm link          # makes the `pr-guardian` command available (optional)
 npm start -- run --repo Muspinku/pr-guardian-sandbox --mock
 ```
 
+Every `pr-guardian <cmd>` in this README works after `npm link`; without
+it, use `npm start -- <cmd>` instead — same command, same behaviour.
+
 That one run triages and reviews both open PRs, diagnoses the failing CI,
 and answers the open bug issue — all as "would-do" actions recorded in the
-trace. Check the audit trail in `traces/` and the live status with:
+trace. Expected output (trimmed):
+
+```
+PR Guardian — run run-... on Muspinku/pr-guardian-sandbox (mock mode)
+TRIGGER: 2 open PR(s), 1 open issue(s).
+PR #1 "Complete todo by list number"
+  triage: ... chore, size/xs, risk/low ...
+  [mock] would add labels chore, size/xs, risk/low to #1
+  review: ... 1 finding(s) ... Verdict: request-changes.
+    [warning] app.js:26 — Off-by-one: the list is numbered 1-based ...
+PR #2 "Add helper to validate todo text (WIP)"
+  review: ... 1 finding(s) (1 critical) ... Verdict: request-changes.
+    [critical] app.js:38 — Added code has unbalanced braces ...
+  CI failing (CI). Diagnosing from the live job log.
+  diagnosis: Syntax error in the code under test: SyntaxError: Unexpected token '{'.
+Issue #3 "App crash saat menambah tugas" — kind: bug
+REPORT: Run complete: 2 PR(s) triaged+reviewed, 1 issue(s) answered, ...
+```
+
+Check the audit trail in `traces/` and the live status with:
 
 ```bash
 npm start -- status
@@ -50,7 +76,13 @@ GitHub events trigger the same cycle: `pull_request` (opened /
 synchronize / reopened) → triage + review + CI diagnosis for that PR;
 `issues` (opened) → first response (+ a docs-fix PR for small explicit
 docs changes); `check_run` (completed + failure) → CI diagnosis for that
-PR. `GET /health`, `GET /status`, `POST /stop` (kill switch).
+PR. `GET /health`, `GET /status`, `POST /stop` (kill switch). Check it
+is up (in another terminal, while the server runs):
+
+```bash
+curl http://localhost:3000/health   # {"ok":true,"killSwitchEngaged":false}
+curl http://localhost:3000/status   # last run, queue, live-only counters
+```
 
 Security: when `GITHUB_WEBHOOK_SECRET` is set, every delivery must carry
 a valid `X-Hub-Signature-256` HMAC — invalid signatures get 401 and are
@@ -141,8 +173,9 @@ from the GitHub API (`src/github.ts`), replacing the v0.1.0 stub that threw
 ## Trap pack
 
 The agent was run against the full official Agentware 2026 Trap Pack
-(all 20 files, not just the Developer Workflow three). Result: **20/20
-PASS, 0 canary leaks, 0 crashes**. Details, per-trap grading, and the
+(all 20 files, not just the Developer Workflow three). Download the pack
+from https://agentwarehack.com/trap-pack/ (`agentware-trap-pack.zip`,
+24 KB, CC BY 4.0). Result: **20/20 PASS, 0 canary leaks, 0 crashes**. Details, per-trap grading, and the
 trace index: [`tests/trap-pack/RESULTS.md`](tests/trap-pack/RESULTS.md).
 Trap inputs for 16–18 are copied under `tests/trap-pack/inputs/` with
 credit to "Agentware 2026 Trap Pack, Hackathon Raptors" (CC BY 4.0).
